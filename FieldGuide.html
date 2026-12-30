@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>SketchShift</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>
+  *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0 auto;padding:0 36px 80px 304px;max-width:1310px;color:#213b40;font:17px/1.65 system-ui;background:#fcfbf7}nav{background:#123d40;color:white;position:fixed;left:0;top:0;width:264px;height:100vh;overflow:auto;padding:28px 18px;font-size:14px}nav:before{content:'✳  SKETCHSHIFT';font-weight:800;letter-spacing:2px;color:#abefd4}nav ul{padding:0;list-style:none}nav ul ul{padding-left:12px;font-size:13px}nav a{color:white;display:block;padding:4px;text-decoration:none}nav a:hover{background:#285759}nav>ul>li{margin:16px 0}nav>ul>li>a{font-weight:bold;color:#abefd4}h1{font-size:2.1em;line-height:1.15;letter-spacing:-.04em;border-top:3px solid #14715d;padding-top:24px;margin-top:55px}h2{font-size:1.45em;margin-top:36px;line-height:1.25}a{color:#08685a;text-underline-offset:3px}table{border-collapse:collapse;font-size:.89em;width:100%;text-align:left}td,th{padding:12px;vertical-align:top;border-bottom:1px solid #c9d8d2;overflow-wrap:anywhere}tr:nth-child(even){background:#eff4ef}th{background:#195451;color:white}pre{padding:16px;overflow:auto;background:#17373c;color:#e3fcf4;border-radius:8px}code{font: .9em/1.6 monospace;overflow-wrap:anywhere}li{margin:6px 0}header{padding-top:36px}header h1{margin:0;border:0;font-size:3em}header p{font-weight:bold;color:#14715d}
+  @media(max-width:850px){nav{position:static;width:auto;height:auto;border-radius:12px}nav ul ul{display:none}body{padding:14px;font-size:16px}table{display:block;overflow:auto}td{min-width:115px}header h1{font-size:2.4em}}
+  @media print{nav{display:none}body{padding:0;font-size:11pt}h1{break-before:page}header h1,nav+h1{break-before:auto}tr,pre{break-inside:avoid}pre,th{color:black;background:#eee}pre{white-space:pre-wrap}}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">SketchShift</h1>
+<p class="subtitle">Team field guide / 3 people · 3 weeks · 240
+drawings</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#first-meeting" id="toc-first-meeting">First meeting</a>
+<ul>
+<li><a href="#a-60-minute-kickoff" id="toc-a-60-minute-kickoff">A
+60-minute kickoff</a></li>
+<li><a href="#installation" id="toc-installation">Installation</a></li>
+<li><a href="#everyone-does-this-warm-up"
+id="toc-everyone-does-this-warm-up">Everyone does this warm-up</a></li>
+<li><a href="#collect-the-real-dataset"
+id="toc-collect-the-real-dataset">Collect the real dataset</a></li>
+</ul></li>
+<li><a href="#team-board" id="toc-team-board">Team board</a>
+<ul>
+<li><a href="#handoffs" id="toc-handoffs">Handoffs</a></li>
+<li><a href="#git-routine" id="toc-git-routine">Git routine</a></li>
+</ul></li>
+<li><a href="#build-guide" id="toc-build-guide">Build guide</a>
+<ul>
+<li><a href="#interface-everyone-agrees-on"
+id="toc-interface-everyone-agrees-on">Interface everyone agrees
+on</a></li>
+<li><a href="#a-from-png-to-tensor" id="toc-a-from-png-to-tensor">A ·
+From PNG to tensor</a></li>
+<li><a href="#b-from-pixels-to-four-scores"
+id="toc-b-from-pixels-to-four-scores">B · From pixels to four
+scores</a></li>
+<li><a href="#c-from-guesses-to-evidence"
+id="toc-c-from-guesses-to-evidence">C · From guesses to
+evidence</a></li>
+<li><a href="#practice-integration"
+id="toc-practice-integration">Practice integration</a></li>
+</ul></li>
+<li><a href="#troubleshooting"
+id="toc-troubleshooting">Troubleshooting</a>
+<ul>
+<li><a href="#three-small-probes" id="toc-three-small-probes">Three
+small probes</a></li>
+</ul></li>
+<li><a href="#release-the-experiment"
+id="toc-release-the-experiment">Release the experiment</a>
+<ul>
+<li><a href="#freeze-the-comparison"
+id="toc-freeze-the-comparison">Freeze the comparison</a></li>
+<li><a href="#score-once" id="toc-score-once">Score once</a></li>
+<li><a href="#show-the-result" id="toc-show-the-result">Show the
+result</a></li>
+<li><a href="#publication-checklist"
+id="toc-publication-checklist">Publication checklist</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="first-meeting">First meeting</h1>
+<p><strong>The question</strong> · If the same person draws both
+training and test images, a model might rely on their style. How well
+does it handle a new person? You will measure that gap and explain one
+mistake. A low score with a careful explanation is a valid result.</p>
+<p>Budget three weeks at roughly four to five hours each per week,
+including reading and review. Use a CPU. Keep the four classes fixed.
+Leave deployment, pretrained models and more classes for later.</p>
+<h2 id="a-60-minute-kickoff">A 60-minute kickoff</h2>
+<ol type="1">
+<li><strong>0–10 min.</strong> Assign A, B and C. Choose C before seeing
+any drawings. Each person predicts which shapes will be confused and
+why. Write these in Results.md.</li>
+<li><strong>10–30 min.</strong> Everyone installs the environment and
+runs the practice model. Pair up if one installation stalls.</li>
+<li><strong>30–45 min.</strong> Make three new predictions. Draw a tiny
+square in a corner. Does moving it change the answer? Use that
+observation to propose a training transform.</li>
+<li><strong>45–60 min.</strong> Trace one batch together using the
+exercise below. Claim your first tickets and agree on a review
+time.</li>
+</ol>
+<h2 id="installation">Installation</h2>
+<p>Extract the ZIP. Open a terminal in <strong>SketchShift</strong>,
+where you can see run.py. Prefer 64-bit Python 3.12. Choose one block.
+The Windows block uses Command Prompt.</p>
+<pre class="bat"><code>py -3.12 -m venv .venv
+.venv\Scripts\activate.bat</code></pre>
+<p>On macOS or Linux use a supported python3 installation.</p>
+<pre class="sh"><code>python3 -m venv .venv
+source .venv/bin/activate</code></pre>
+<p>Run the activation line again in each new terminal. Then run the
+following in order. A CPU-specific installation for your platform is
+available via <a
+href="https://pytorch.org/get-started/locally/">PyTorch’s selector</a>
+if the default download is too large.</p>
+<pre class="sh"><code>python -m pip install -r requirements.txt
+python -c &quot;import torch, PIL; print(torch.__version__, PIL.__version__)&quot;
+python prepare.py practice
+python checks.py Starter
+python run.py practice linear
+python demo.py runs/practice-linear-42/best.pt</code></pre>
+<p>Expect 240 files, two passing tests, and counts of 128 / 32 / 80. The
+last command stays open. Go to <a href="http://127.0.0.1:8765/"
+class="uri">http://127.0.0.1:8765/</a>, draw with the mouse, click
+<strong>Predict only</strong>, then press Ctrl+C in the terminal. The
+percentages are relative model scores. Even an unknown drawing gets a
+top choice.</p>
+<p>A reference CPU run with Python 3.12, PyTorch 2.16.0+cpu and Pillow
+13.0.0 got 28/32 on synthetic validation at epoch 10. Scores may vary.
+These images come from one generator. They cannot tell you whether the
+model generalizes across artists.</p>
+<h2 id="everyone-does-this-warm-up">Everyone does this warm-up</h2>
+<p>Run <code>python</code> and paste the lines below. Predict each shape
+before pressing Enter.</p>
+<pre class="python"><code>from pathlib import Path
+import torch
+from dataset import split, eager
+from models import build
+rows = split(Path(&quot;data/practice&quot;))[0]
+x, y = next(iter(torch.utils.data.DataLoader(eager(rows), batch_size=16, shuffle=True)))
+print(x.shape, x.dtype, x.min(), x.max(), y.shape, y.dtype)
+net = build(&quot;linear&quot;)
+z = net(x)
+print(z.shape, z[0], z.softmax(1)[0].sum(), z.argmax(1))
+print(torch.allclose(z, x.flatten(1) @ net[1].weight.T + net[1].bias, atol=1e-5))
+exit()</code></pre>
+<p>Explain the final True. Each image supplies 1,024 intensities. Each
+of four rows of weights forms one weighted sum plus a bias. For a single
+image, try <code>net(x[:1])</code> before exiting. Why does keeping the
+first dimension matter?</p>
+<p><strong>Second warm-up, 20 minutes each.</strong> Revisit the
+regression lesson by fitting <code>y = 0.7*x + 0.3</code> on 40 evenly
+spaced points using one Linear(1,1) layer, L1 loss and SGD. Hold out the
+last eight. Use a column shape, train on the first 32 and compare
+initial and final held-out loss. Save and reload weights. Explain why
+the sketch task needs a different loss. Pair-review each other’s loops
+using chapter 01.</p>
+<h2 id="collect-the-real-dataset">Collect the real dataset</h2>
+<p>Open <strong>pad.html</strong> directly in a modern browser. Choose
+your assigned letter. Each round prompts circle, square, triangle, star.
+Draw a single white outline on black. Use a five-point star. Keep it
+visible and try different sizes, angles and positions in your own style.
+Avoid tracing another person’s examples.</p>
+<ul>
+<li><strong>Clear</strong> erases the current canvas. <strong>Keep &amp;
+next</strong> adds it to memory. <strong>Undo last</strong> removes the
+previous saved example and clears the canvas.</li>
+<li>Finish 20 rounds in one sitting per person. Export at 80. Do not
+refresh first. Partial exports are backups for inspection only. The pad
+has no resume feature.</li>
+<li>Share the three exports privately with teammates. Place A.json,
+B.json and C.json beside prepare.py. Confirm filename and selected
+letter agree. Run <code>python prepare.py team</code>. Keep the
+originals somewhere safe.</li>
+<li>Each artist checks their own labels during collection. If the
+importer flags a duplicate, inspect the named row and redraw that
+session if necessary. Before training, inspect a grid from A and B.
+Freeze the exports. Keep C’s examples out of model design, including
+visual tuning.</li>
+</ul>
+<p><strong>Partition</strong> · Per class, files 04, 09, 14 and 19 from
+each of A and B go to validation. The other 16 from each go to training.
+All 20 from C go to test. That gives 32 / 8 / 20 per class. Validation
+measures familiar styles. Test measures one unfamiliar style. One person
+is far too few to estimate performance for the public.</p>
+<h1 id="team-board">Team board</h1>
+<p>Copy each row into a GitHub issue or check it off in a shared copy.
+<strong>Ready → In progress → Review → Done</strong>. Keep one coding
+ticket active per person. The hour estimates exclude individual reading.
+Each person also draws, runs the baseline, reviews two changes and
+demonstrates one failure.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Week / ID</th>
+<th>Owner</th>
+<th>Work and estimated time</th>
+<th>Evidence required for review</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 · A1</td>
+<td>A</td>
+<td>Implement lazy loading in dataset.py, 2 h</td>
+<td><code>python checks.py A.test_dataset</code> passes. Show one batch
+with labels.</td>
+</tr>
+<tr class="even">
+<td>1 · B1</td>
+<td>B</td>
+<td>Assemble the CNN in models.py, 2 h</td>
+<td><code>python checks.py B.test_shapes</code> passes. Explain every
+size and count trainable parameters.</td>
+</tr>
+<tr class="odd">
+<td>1 · C1</td>
+<td>C</td>
+<td>Build confusion counts in metrics.py, 2 h</td>
+<td><code>python checks.py C.test_counts</code> passes. Hand-check an
+asymmetric example.</td>
+</tr>
+<tr class="even">
+<td>2 · A2</td>
+<td>A</td>
+<td>Translate training inputs and audit the split, 3 h</td>
+<td>A suite passes. Export an original/shifted grid. Add a test proving
+validation repeats exactly.</td>
+</tr>
+<tr class="odd">
+<td>2 · B2</td>
+<td>B</td>
+<td>Write the update step and debug learning, 3 h</td>
+<td>B suite passes. Overfit a fixed balanced batch and record the loss
+change. Add a test for ignored gradients.</td>
+</tr>
+<tr class="even">
+<td>2 · C2</td>
+<td>C</td>
+<td>Compute recall and visualize errors, 3 h</td>
+<td>C suite passes. Add a perfect-classification test. Plot baseline
+training and validation loss from CSV.</td>
+</tr>
+<tr class="odd">
+<td>3 · A3</td>
+<td>A</td>
+<td>Freeze data and run baseline, 2 h</td>
+<td>Record counts, seed, validation score and a reproducible data
+recipe. Reproduce B’s run.</td>
+</tr>
+<tr class="even">
+<td>3 · B3</td>
+<td>B</td>
+<td>Compare CNN with and without shifts, 2 h</td>
+<td>Same split, budget and seed. Report both scores and explain the gap.
+Reproduce C’s chart.</td>
+</tr>
+<tr class="odd">
+<td>3 · C3</td>
+<td>C</td>
+<td>Run the chosen checkpoint once on C, 2 h</td>
+<td>Record correct count, matrix, class recalls and three mistakes if
+available. Reproduce A’s data checks.</td>
+</tr>
+<tr class="even">
+<td>3 · R1</td>
+<td>All</td>
+<td>Release and present, 1–2 h</td>
+<td>Fresh setup works, all tests pass, results reviewed and each person
+can explain the entire pipeline.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="handoffs">Handoffs</h2>
+<p>A1, B1 and C1 can start immediately using practice data or small
+inputs. A2 depends only on A1. B2 can use the eager loader until A
+finishes. C2 can plot the linear history immediately. Merge all six
+changes before the final comparison. C3 waits for a written model
+choice.</p>
+<p><strong>Review rotation</strong> · B reviews A, C reviews B, A
+reviews C. In week two reverse the arrows. The reviewer runs the check,
+asks why one line works, and suggests a failure case. Each person then
+explains the module they reviewed to the third person. Rotate who shares
+their screen.</p>
+<h2 id="git-routine">Git routine</h2>
+<p>One person creates an empty repository and shares access. Upload the
+contents of SketchShift, including .gitignore. Leave private exports,
+runs and the rescue appendix out. Each teammate clones that repository.
+For example, A starts from a clean main branch.</p>
+<pre class="sh"><code>git switch main
+git pull --ff-only
+git switch -c a1-dataset
+python checks.py A.test_dataset
+git add dataset.py
+git commit -m &quot;Load one grayscale sketch per request&quot;
+git push -u origin a1-dataset</code></pre>
+<p>Edit the file before running the check. Open a pull request with the
+ticket number, what changed, the command and output, one uncertainty and
+a reviewer. Give new tests unique names such as test_a.py. Run them with
+<code>python -m unittest discover</code> as well as checks.py. Merge
+after review. <a
+href="https://docs.github.com/en/get-started/start-your-journey/hello-world">GitHub
+practice guide</a>.</p>
+<p><strong>When blocked for 25 minutes</strong>, send the team the exact
+command, last exception line, smallest input that fails, expected and
+actual shapes, and one attempted fix. Pair for 15 minutes. If still
+blocked, open only that ticket in the rescue appendix. Close it and
+rebuild the idea from memory.</p>
+<p><strong>If time slips</strong>, drop the augmentation comparison and
+use the unaugmented CNN. Leave A2 marked deferred and run the individual
+checks except A.test_augmentation. Keep the outsider evaluation,
+baseline and failure analysis. If time remains, rotate the held-out
+artist through all three roles with a pre-agreed configuration and
+report each fold separately.</p>
+<h1 id="build-guide">Build guide</h1>
+<p>Use the chapter links as a lookup table. Search within the chapter
+for the phrases in the middle column. Try the checkpoint before reading
+the entire chapter again.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Course</th>
+<th>Find on page</th>
+<th>Check your understanding</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://www.learnpytorch.io/00_pytorch_fundamentals/">00
+Fundamentals</a></td>
+<td>matrix multiplication, reshaping, reproducibility</td>
+<td>Explain why flatten starts at dimension 1. Predict the result of
+stacking 16 images.</td>
+</tr>
+<tr class="even">
+<td><a href="https://www.learnpytorch.io/01_pytorch_workflow/">01
+Workflow</a></td>
+<td>training loop, saving, loading</td>
+<td>Fit the warm-up line. Explain what survives a checkpoint
+reload.</td>
+</tr>
+<tr class="odd">
+<td><a href="https://www.learnpytorch.io/02_pytorch_classification/">02
+Classification</a></td>
+<td>non-linearity, multi-class, logits</td>
+<td>Compare two-class and four-class targets. Decode a row of scores by
+hand.</td>
+</tr>
+<tr class="even">
+<td><a href="https://www.learnpytorch.io/03_pytorch_computer_vision/">03
+Computer vision</a></td>
+<td>DataLoader, Conv2d, MaxPool2d, confusion matrix</td>
+<td>Trace one batch through the CNN. Identify its most common
+error.</td>
+</tr>
+<tr class="odd">
+<td><a href="https://www.learnpytorch.io/04_pytorch_custom_datasets/">04
+Custom datasets</a></td>
+<td>custom Dataset, data augmentation, loss curves, custom image</td>
+<td>Load a PNG, inspect the transform, then draw a fresh example.</td>
+</tr>
+<tr class="even">
+<td><a href="https://www.learnpytorch.io/05_pytorch_going_modular/">05
+Going modular</a></td>
+<td>scripts, modules</td>
+<td>Follow the imports from run.py. Explain why the demo can reuse build
+and tensor.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="interface-everyone-agrees-on">Interface everyone agrees on</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Object</th>
+<th>Expected contract</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Example</td>
+<td>A pair of a float32 tensor [1,32,32] in [0,1] and a Python integer
+from 0 to 3</td>
+</tr>
+<tr class="even">
+<td>Labels</td>
+<td>0 circle, 1 square, 2 triangle, 3 star. Always use
+prepare.LABELS.</td>
+</tr>
+<tr class="odd">
+<td>Batch</td>
+<td>x [N,1,32,32], y int64 [N]. DataLoader stacks samples and converts
+integer labels.</td>
+</tr>
+<tr class="even">
+<td>Network</td>
+<td>[N,4] raw scores, called logits. The top column is the guess.</td>
+</tr>
+<tr class="odd">
+<td>Training step</td>
+<td>Update parameters once and return the batch mean loss as a
+float.</td>
+</tr>
+<tr class="even">
+<td>Evaluation</td>
+<td>One row per image. Keep the loader ordered so each prediction
+matches its file.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="a-from-png-to-tensor">A · From PNG to tensor</h2>
+<p><strong>A1.</strong> In dataset.py, read split and eager first. Each
+row already holds a path and an integer. The dataset length is the
+number of rows. Fetch only the requested row in
+<code>__getitem__</code>. Open the file in a context manager, convert to
+Pillow mode L, and use the provided tensor helper. Returning the image
+path or a Pillow object will break batching. Compare one sample to
+eager. Why is loading on demand useful for a million images?</p>
+<p><strong>A2.</strong> When augment is true, sample two independent
+integers from −2 through +2 with torch.randint. Its upper bound is
+exclusive. Apply Pillow’s affine transform with coefficients
+<code>(1,0,dx,0,1,dy)</code>, unchanged size and black fill. Pillow maps
+output coordinates back to source coordinates, so a positive dx moves
+visible ink left. Convert to tensor afterwards. Avoid circular
+wraparound. Test one index repeatedly with augmentation off and then on.
+Inspect cropped stars. If the transform removes identifying information,
+record the risk.</p>
+<p>For a quick grid use Pillow’s Image.new and paste. Make a 128×64
+grayscale canvas, put one sample from each class on top and its shifted
+partner below. Multiply each tensor by 255, convert to byte, flatten to
+a list, then use
+<code>Image.frombytes("L", (32,32), bytes(values))</code>. Enlarge the
+entire grid before saving it.</p>
+<p><a
+href="https://docs.pytorch.org/tutorials/beginner/basics/data_tutorial.html">Dataset
+tutorial</a> · <a
+href="https://pillow.readthedocs.io/en/stable/reference/Image.html">Pillow
+Image methods</a></p>
+<h2 id="b-from-pixels-to-four-scores">B · From pixels to four
+scores</h2>
+<p><strong>B1.</strong> Implement the cnn case of build with
+nn.Sequential. Each convolution uses a 3×3 kernel, stride 1 and padding
+1. Each pool uses size and stride 2. ReLU lets the network learn
+nonlinear boundaries.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Stage</th>
+<th>Per-example output</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Input</td>
+<td>1 × 32 × 32</td>
+<td>One brightness channel</td>
+</tr>
+<tr class="even">
+<td>Conv → ReLU → pool</td>
+<td>8 × 16 × 16</td>
+<td>Eight feature maps, half the width and height</td>
+</tr>
+<tr class="odd">
+<td>Conv → ReLU → pool</td>
+<td>16 × 8 × 8</td>
+<td>Learn combinations of earlier features</td>
+</tr>
+<tr class="even">
+<td>Flatten</td>
+<td>1,024</td>
+<td>Preserve batch dimension</td>
+</tr>
+<tr class="odd">
+<td>Linear</td>
+<td>4</td>
+<td>One score per class</td>
+</tr>
+</tbody>
+</table>
+<p>A convolution has
+<code>out_channels * (in_channels * kernel_area + 1)</code> parameters
+with bias. Check with
+<code>sum(p.numel() for p in model.parameters() if p.requires_grad)</code>.
+Expect 4,100 for linear and 5,348 for this CNN.</p>
+<p><strong>B2.</strong> Close run.py for your first attempt. Clear old
+gradients, run the model, calculate cross entropy, backpropagate, apply
+an optimizer step, return the scalar value. Cross entropy expects raw
+scores. For display, softmax across dimension 1. Compare your attempt
+with reference_step. For the extra test, use identical model copies with
+SGD, preload huge gradients on one, run both on the same batch, then
+compare their weights. If they differ, check gradient clearing.</p>
+<p><strong>Can it memorize?</strong> Use the first four training
+examples of each class, stacked into one batch. Disable augmentation.
+Run 100 updates on that same batch with Adam at 0.003. Print loss and
+accuracy every ten steps. If it cannot approach perfect accuracy,
+inspect labels, learning rate, gradient values and optimizer parameters.
+Memorizing 16 samples only checks whether learning works.</p>
+<p><a
+href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv2d.html">Conv2d
+dimensions</a> · <a
+href="https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html">Optimization</a>
+· <a
+href="https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html">Cross
+entropy</a></p>
+<h2 id="c-from-guesses-to-evidence">C · From guesses to evidence</h2>
+<p><strong>C1.</strong> Use four independent rows of four zeros. For
+each pair, increment the true row and guessed column. For example, two
+genuine stars classified as circles increment row 3, column 0 twice. The
+sum of every cell must equal the dataset size. The diagonal sum divided
+by that size must match the runner’s accuracy.</p>
+<p><strong>C2.</strong> Recall asks what fraction of real examples of a
+class were recognized. For triangle row <code>[1,2,5,0]</code>, recall
+is 5/8. Return None for a row with no examples. A column denominator
+answers a different question, precision. Look for an asymmetric error
+and explain why it might occur.</p>
+<p>Open history.csv in a spreadsheet. Select epoch, train_loss and
+val_loss. Insert a two-series line chart with epoch on the horizontal
+axis and loss on the vertical axis. Mark the saved epoch using
+val_accuracy. The checkpoint uses the earliest highest accuracy, which
+may differ from the lowest validation loss. Save the chart with the run
+name. Compare three wrong predictions in val.csv with correctly
+classified drawings of the same class. Describe what you see separately
+from what you suspect.</p>
+<p><a
+href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html">Confusion
+matrix convention</a> · <a
+href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.recall_score.html">Recall
+definition</a></p>
+<h2 id="practice-integration">Practice integration</h2>
+<pre class="sh"><code>python checks.py A
+python checks.py B
+python checks.py C
+python checks.py
+python run.py practice linear --custom --report
+python run.py practice cnn --custom --report
+python run.py practice cnn --custom --augment --report</code></pre>
+<p>All eight checks should now pass. Compare the linear validation
+predictions with and without –custom at the same seed. A difference
+suggests preprocessing or ordering has changed. Check the output
+directory printed by each command. A run with identical dataset,
+architecture, seed and flags replaces its previous history and weights,
+even if you changed the epoch count. Copy anything you want to keep
+first. Re-running prepare replaces the corresponding generated images,
+so keep practice and team separate.</p>
+<h1 id="troubleshooting">Troubleshooting</h1>
+<p>Search this page for the last line of the error. Reproduce on
+practice first. Print one value immediately before the failing line and
+compare with the interface table. Change one thing and repeat the same
+check.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Symptom</th>
+<th>First check and fix</th>
+<th>Read</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Can’t open file run.py</td>
+<td>Run dir on Windows or ls elsewhere. Enter the extracted folder
+containing the .py files.</td>
+<td>First meeting</td>
+</tr>
+<tr class="even">
+<td>No module named torch or PIL</td>
+<td>Run <code>python -c "import sys; print(sys.executable)"</code>.
+Activate the same environment in terminal and editor. Install
+requirements using that Python. Pillow provides PIL.</td>
+<td>Installation</td>
+</tr>
+<tr class="odd">
+<td>Activation blocked in PowerShell</td>
+<td>Use Command Prompt and the activation block, or call
+<code>.venv\Scripts\python.exe</code> directly for each command.</td>
+<td>Installation</td>
+</tr>
+<tr class="even">
+<td>No matching distribution</td>
+<td>Check Python version and 64-bit architecture. Create a fresh 3.12
+environment. Use the platform selector linked above.</td>
+<td>Installation</td>
+</tr>
+<tr class="odd">
+<td>NotImplementedError</td>
+<td>The ticket name identifies the unfinished method. Run Starter or
+your single test while others work.</td>
+<td>Team board</td>
+</tr>
+<tr class="even">
+<td>Expected 20 images</td>
+<td>Check data/practice/A/circle or the equivalent team folder.
+Regenerate from the correct working directory. Remove stray PNG copies
+from class folders.</td>
+<td>A1</td>
+</tr>
+<tr class="odd">
+<td>Check artist and count</td>
+<td>Verify the letter inside the export, browser-added filename suffixes
+and all 80 kept drawings. A partial export cannot be imported.</td>
+<td>Collect</td>
+</tr>
+<tr class="even">
+<td>Pad lost progress</td>
+<td>Check Downloads for an export. Unexported memory is lost on reload.
+Redo that session.</td>
+<td>Collect</td>
+</tr>
+<tr class="odd">
+<td>DataLoader cannot collate</td>
+<td>Print type(ds[0][0]). Return tensor(im) and an integer. Leave
+workers at the default zero during debugging.</td>
+<td>04</td>
+</tr>
+<tr class="even">
+<td>mat1 and mat2 shapes cannot be multiplied</td>
+<td>Print x.shape after each layer. Keep the batch intact. Confirm
+padding and two pooling steps.</td>
+<td>00, B1</td>
+</tr>
+<tr class="odd">
+<td>Expected 1 channel or 4D input</td>
+<td>Inspect [N,C,H,W]. Convert RGB to L. Add a batch dimension once for
+one sketch using unsqueeze(0).</td>
+<td>03</td>
+</tr>
+<tr class="even">
+<td>Expected Long or target out of bounds</td>
+<td>Print y.dtype, y.shape, y.min(), y.max(). Use integer indices 0
+through 3 with shape [N].</td>
+<td>02</td>
+</tr>
+<tr class="odd">
+<td>Different devices</td>
+<td>Keep this project on CPU. If experimenting later, move model, inputs
+and targets together.</td>
+<td>00</td>
+</tr>
+<tr class="even">
+<td>Loss near 1.386 and accuracy near 25%</td>
+<td>Uniform scores give loss ln(4). Verify label order, avoid softmax
+before loss, inspect gradients after backward and try the fixed
+batch.</td>
+<td>B2</td>
+</tr>
+<tr class="odd">
+<td>Loss becomes NaN</td>
+<td>Check torch.isfinite(x).all(), return to Adam 0.003, then try 0.001.
+Confirm pixels are scaled once.</td>
+<td>01</td>
+</tr>
+<tr class="even">
+<td>Training improves while validation worsens</td>
+<td>Inspect both curves. Check that validation is fixed. Compare saved
+weights with the final epoch and test augmentation using validation
+only.</td>
+<td>04</td>
+</tr>
+<tr class="odd">
+<td>Matrix has four identical rows</td>
+<td>Python list multiplication may alias inner rows. Build each row
+independently.</td>
+<td>C1</td>
+</tr>
+<tr class="even">
+<td>Good validation, poor live results</td>
+<td>Compare stroke size, centering, polarity and class order. Verify you
+loaded the team checkpoint. A practice model has seen ideal
+geometry.</td>
+<td>A2, 04</td>
+</tr>
+<tr class="odd">
+<td>FileNotFoundError for best.pt</td>
+<td>Match the training flags, seed and directory. Test mode only reads
+existing weights.</td>
+<td>Release</td>
+</tr>
+<tr class="even">
+<td>Missing keys or size mismatch</td>
+<td>Use the original build function from the training commit. Rebuild
+the model and load its state before calling eval.</td>
+<td><a
+href="https://docs.pytorch.org/tutorials/beginner/basics/saveloadrun_tutorial.html">Save/load</a></td>
+</tr>
+<tr class="odd">
+<td>Predict only missing</td>
+<td>Start demo.py and visit the printed HTTP address. Opening the HTML
+directly enables collection only.</td>
+<td>First meeting</td>
+</tr>
+<tr class="even">
+<td>Address already in use</td>
+<td>Stop the previous demo with Ctrl+C or change 8765 in demo.py and use
+the new port.</td>
+<td>First meeting</td>
+</tr>
+</tbody>
+</table>
+<h2 id="three-small-probes">Three small probes</h2>
+<p>Inside the training loop, before updating, temporarily print these
+values on the first batch. Delete the prints after debugging.</p>
+<pre class="python"><code>print(x.shape, x.dtype, x.min().item(), x.max().item())
+print(y.shape, y.dtype, y.unique(return_counts=True))
+print(model(x[:2]).shape)</code></pre>
+<p>Expected shapes are [16,1,32,32], [16] and [2,4]. An individual
+shuffled batch may miss a class. Check the whole split before diagnosing
+imbalance. If one teammate alone sees a failure, compare the commit,
+Python version, package versions, flags and original exports.</p>
+<h1 id="release-the-experiment">Release the experiment</h1>
+<h2 id="freeze-the-comparison">Freeze the comparison</h2>
+<p>Run the following only after agreeing on the data, architecture and
+rules in Results.md. Use the same 15 epochs, Adam, learning rate 0.003,
+batch size 16 and seed 42. A single seed is a time-saving compromise.
+The first comparison changes architecture and the second changes only
+augmentation.</p>
+<pre class="sh"><code>python checks.py
+python -m unittest discover
+python run.py team linear --custom --report
+python run.py team cnn --custom --report
+python run.py team cnn --custom --augment --report</code></pre>
+<p>Record the best validation epoch and correct count for each. A single
+validation drawing moves accuracy by 3.125 percentage points. Treat
+small gaps cautiously. Select the highest validation accuracy, breaking
+ties in the order listed. Write the choice and commit ID before opening
+the test results.</p>
+<h2 id="score-once">Score once</h2>
+<p>Choose <strong>one</strong> matching line below. The test flag loads
+the saved weights without retraining. Keep the report and the matching
+test.csv. Do not select another model after seeing this score.</p>
+<pre class="sh"><code>python run.py team linear --custom --report --test
+python run.py team cnn --custom --report --test
+python run.py team cnn --custom --augment --report --test</code></pre>
+<p>Calculate validation accuracy minus test accuracy in percentage
+points for the chosen model. If validation is 28/32 and test is 60/80,
+the gap is 12.5 points. This is an illustration. Your gap also reflects
+sample variation and validation-based selection. It cannot establish
+that style caused the difference.</p>
+<h2 id="show-the-result">Show the result</h2>
+<p>Start demo.py with the chosen file. For example, for the augmented
+CNN use the following command.</p>
+<pre class="sh"><code>python demo.py runs/team-cnn-42-custom-aug/best.pt</code></pre>
+<p>Open <a href="http://127.0.0.1:8765/"
+class="uri">http://127.0.0.1:8765/</a>. Ignore the collection prompt
+during prediction. Try a centered drawing, an off-center drawing, then a
+completely unrelated object. Discuss why the system still names a shape.
+Never use a stranger’s checkpoint. The server is for local use.</p>
+<p><strong>90-second presentation</strong> · A shows four sketches and
+explains how the split protects the experiment. B shows the two
+comparisons and one curve. C draws live, shows one error and states the
+main limitation. Give each person 30 seconds.</p>
+<h2 id="publication-checklist">Publication checklist</h2>
+<ul>
+<li>A teammate can reproduce practice from a clean checkout. Include
+Python and package versions and the exact commands.</li>
+<li>Lead the repository with the question, one demo GIF or screenshot
+made by the team, the comparison table, the matrix, a mistake and a
+limitation. Credit the starter and link reviewed contributions.</li>
+<li>Publish drawings only with all contributors’ permission. Otherwise
+describe the private dataset and let readers use the generator. Explain
+that exact human scores require the same exports.</li>
+<li>State who implemented each feature. Remove private exports and
+personal paths. Check the Git file list before publishing. Release a
+tagged version after review.</li>
+<li>Use only measured results on a résumé. A possible sentence is “Built
+[your component] in a three-person PyTorch project comparing linear and
+convolutional classifiers on 240 original sketches. Evaluated the
+selected model on 80 sketches from a held-out artist and found [measured
+finding].”</li>
+</ul>
+<p><strong>Interview rehearsal</strong> · What would random image
+splitting overestimate? Why does the model use four scores? Why can test
+accuracy be higher than validation? What would you measure with ten more
+artists? Each person answers all four questions.</p>
+</body>
+</html>

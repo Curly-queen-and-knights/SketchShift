@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SketchShift · Drawing desk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ee;color:#192e35;font:16px/1.5 system-ui}main{max-width:780px;padding:24px;margin:auto}header,section,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #bec9c5;padding-bottom:14px}b{letter-spacing:-1px;font-size:23px}small{font-weight:bold;letter-spacing:2px;color:#297261}section{align-items:flex-start}article{flex:1;min-width:235px}canvas{width:100%;height:auto;background:black;touch-action:none;cursor:crosshair;border-radius:16px}button,select{border:1px solid #b1c2bc;padding:11px 14px;border-radius:9px;font:inherit;color:inherit;background:white;cursor:pointer}button:hover{border-color:teal}.primary{color:white;background:#126554;border-color:#126554}h1{letter-spacing:-1px;line-height:1.15}aside{background:white;border-radius:12px;padding:15px;margin:12px 0}#status{color:#13604f}button:disabled{opacity:.5}#score{white-space:pre-line}
+</style><main><header><b>✳ SketchShift</b><small>DRAWING DESK / 01</small></header>
+<h1>Draw a <span id="target"></span></h1>
+<section><article><canvas width="320" height="320" aria-label="Drawing area"></canvas>
+<div class="row"><button id="clear">Clear</button><button class="primary" id="keep">Keep & next →</button></div></article>
+<article><label>Artist <select id="artist"><option>A</option><option>B</option><option>C</option></select></label>
+<aside><small>THIS SESSION</small><p id="count"></p><progress max="80" value="0"></progress>
+<p id="status" role="status">Draw with a finger or mouse.</p><button id="undo">Undo last</button> <button id="save">Export JSON</button></aside>
+Choose your letter before drawing. Export all 80 before closing. A refresh clears this session.
+<p id="demo" hidden><button id="guess">Predict only</button></p><div id="score"></div></article></section></main>
+<script>
+const $=s=>document.querySelector(s), c=$('canvas'), ctx=c.getContext('2d'), labels=['circle','square','triangle','star'], rows=[]
+let down=false,ink=false
+function reset(){ctx.fillStyle='black';ctx.fillRect(0,0,320,320);ink=false;down=false;$('#score').textContent=''}
+function update(){
+ $('#target').textContent=rows.length===80?'final demo sketch':labels[rows.length%4]
+ $('#count').textContent=rows.length+' / 80 · '+Math.floor(rows.length/4)+' full rounds'
+ $('progress').value=rows.length;$('#artist').disabled=rows.length>0;$('#keep').disabled=rows.length===80
+ $('#undo').disabled=$('#save').disabled=!rows.length;reset()
+}
+function point(e){let r=c.getBoundingClientRect();return [(e.clientX-r.left)*320/r.width,(e.clientY-r.top)*320/r.height]}
+ctx.strokeStyle='white';ctx.lineWidth=16;ctx.lineCap='round';ctx.lineJoin='round'
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);down=true;ctx.beginPath();ctx.moveTo(...point(e))}
+c.onpointermove=e=>{if(down){ctx.lineTo(...point(e));ctx.stroke();ink=true}}
+c.onlostpointercapture=c.onpointerup=c.onpointercancel=()=>down=false
+$('#clear').onclick=reset
+$('#keep').onclick=()=>{if(!ink){$('#status').textContent='Draw first.';return}
+ rows.push([labels[rows.length%4],c.toDataURL()]);update();$('#status').textContent=rows.length===80?'Complete! Export now.':'Saved in memory.'}
+$('#undo').onclick=()=>{rows.pop();update();$('#status').textContent='Last drawing removed.'}
+$('#save').onclick=()=>{let artist=$('#artist').value,a=document.createElement('a');a.download=artist+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({artist,rows})],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+if(location.protocol==='http:')$('#demo').hidden=false
+$('#guess').onclick=async()=>{if(!ink)return;try{let r=await fetch('/predict',{method:'POST',body:c.toDataURL()});if(!r.ok)throw Error();$('#score').textContent=await r.text()}catch{$('#score').textContent='Start the Python demo server.'}}
+update()
+</script></html>
