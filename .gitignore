@@ -1,7 +1,6 @@
 .venv/
 __pycache__/
 data/
-*.json
 runs/
 *.pt
 .DS_Store

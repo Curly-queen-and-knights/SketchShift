@@ -1,16 +1,22 @@
 """A owns this file."""
+from pathlib import Path
+
 from PIL import Image
 import torch
 from torch.utils.data import Dataset
 from prepare import LABELS
 
 
-def tensor(im):
+def tensor(im: Image.Image) -> torch.Tensor:
     return torch.tensor(list(im.tobytes()), dtype=torch.float32).reshape(1, 32, 32) / 255
 
 
-def split(root):
+def split(root: Path):
     train, val, test = [], [], []
+    train: list[tuple[Path, int]]
+    val: list[tuple[Path, int]]
+    test: list[tuple[Path, int]]
+
     for artist in 'ABC':
         for y, label in enumerate(LABELS):
             paths = sorted((root / artist / label).glob('*.png'))
@@ -22,9 +28,9 @@ def split(root):
     return train, val, test
 
 
-def eager(rows):
+def eager(rows: list[tuple[Path, int]]) -> list[tuple[torch.Tensor, int]]:
     # Small reference loader. Read everything into memory up front.
-    result = []
+    result: list[tuple[torch.Tensor, int]] = []
     for path, y in rows:
         with Image.open(path) as im:
             result.append((tensor(im.convert('L')), y))
@@ -32,14 +38,17 @@ def eager(rows):
 
 
 class Sketches(Dataset):
-    def __init__(self, rows, augment=False):
+    def __init__(self, rows: list[tuple[Path, int]], augment=False):
         self.rows = rows
         self.augment = augment
 
-    def __len__(self):
-        # TODO A1
-        raise NotImplementedError('A1: report the number of examples')
+    def __len__(self) -> int:
+        return len(self.rows)
 
-    def __getitem__(self, index):
-        # TODO A1, then A2: small random affine translation on training images.
-        raise NotImplementedError('A1: load one image and label')
+    def __getitem__(self, index: int) -> tuple[torch.Tensor, int]:
+        # TODO A2: small random affine translation on training images.
+        return (self._open(self.rows[index][0]), self.rows[index][1])
+
+    def _open(self, path: Path) -> torch.Tensor:
+        with Image.open(path) as im:
+            return tensor(im.convert('L'))
