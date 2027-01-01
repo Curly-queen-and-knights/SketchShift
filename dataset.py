@@ -38,7 +38,7 @@ def eager(rows: list[tuple[Path, int]]) -> list[tuple[torch.Tensor, int]]:
 
 
 class Sketches(Dataset):
-    def __init__(self, rows: list[tuple[Path, int]], augment=False):
+    def __init__(self, rows: list[tuple[Path, int]], augment: bool = False):
         self.rows = rows
         self.augment = augment
 
@@ -47,8 +47,24 @@ class Sketches(Dataset):
 
     def __getitem__(self, index: int) -> tuple[torch.Tensor, int]:
         # TODO A2: small random affine translation on training images.
-        return (self._open(self.rows[index][0]), self.rows[index][1])
+        
+        # imporved readability by unpacking the tuple into path and label
+        path, label = self.rows[index]
+        return (self._open(path), label)
 
     def _open(self, path: Path) -> torch.Tensor:
         with Image.open(path) as im:
-            return tensor(im.convert('L'))
+            im = im.convert('L')
+            if self.augment:
+                im = self._augment(im)
+            return tensor(im)
+
+    def _augment(self, im: Image.Image) -> Image.Image:
+        # the upper bound is exclusive, so we use 3 to get a range of [-2, 2]
+        dx, dy = torch.randint(-2,3, (2,)).tolist()
+        return im.transform(
+            im.size,
+            Image.Transform.AFFINE,
+            (1, 0, dx, 0, 1, dy),
+            fillcolor=0
+        )
