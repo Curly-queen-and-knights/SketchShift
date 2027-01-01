@@ -1,3 +1,5 @@
+from collections import defaultdict
+
 from dataset import Sketches, split
 from pathlib import Path
 import matplotlib.pyplot as plt
@@ -11,9 +13,15 @@ augmented = Sketches(train, augment=True)
 fig, axes = plt.subplots(4, 2, figsize=(10, 5))
 fig.subplots_adjust(hspace=0.5, wspace=0)
 
+indices = defaultdict(int)
+
+for idx, (_, label) in enumerate(train):
+    indices[label] = idx
+    
+
 for i in range(4):
 
-    idx = i * 20 
+    idx = indices[i]
 
     original_image, label = original[idx]
     augmented_image, label = augmented[idx]
@@ -27,4 +35,6 @@ for i in range(4):
     axes[i][1].set_title('Augmented Image')
     axes[i][1].axis('off')
 
-    fig.savefig('augmented_vs_original.png')
+fig.tight_layout()
+fig.savefig('augmented_vs_original.png')
+plt.close(fig)
