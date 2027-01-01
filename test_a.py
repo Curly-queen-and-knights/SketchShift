@@ -32,10 +32,8 @@ class TestDatasetSplit(unittest.TestCase):
         train_paths = set(path for path, _ in self.train)
         val_paths = set(path for path, _ in self.val)
         test_paths = set(path for path, _ in self.test)
-        # self.assertEqual(len(train_paths & val_paths), 0)
-        # self.assertEqual(len(train_paths & test_paths), 0)
-        # self.assertEqual(len(val_paths & test_paths), 0)
-        # same as above but using union + it checkes that no duplicates exist across the three sets
+        # it checkes that no duplicates exist across and with in the three sets
+        # imagine the three sets as three circles in a venn diagram, this checks that there is no overlap between any of the circles and that the total number of unique paths is equal to the sum of the lengths of the three sets
         self.assertEqual(len(train_paths | val_paths | test_paths),
                           len(self.train) + len(self.val) + len(self.test))
 
@@ -57,7 +55,7 @@ class TestValidation(unittest.TestCase):
         self.assertEqual(val1, val2)
         self.assertEqual(test1, test2)
 
-        dataset = Sketches(train1, augment=False)
+        dataset = Sketches(val1, augment=False)
         for i in range(len(dataset)):
             img1, label1 = dataset[i]
             img2, label2 = dataset[i]

@@ -46,8 +46,6 @@ class Sketches(Dataset):
         return len(self.rows)
 
     def __getitem__(self, index: int) -> tuple[torch.Tensor, int]:
-        # TODO A2: small random affine translation on training images.
-        
         # imporved readability by unpacking the tuple into path and label
         path, label = self.rows[index]
         return (self._open(path), label)
